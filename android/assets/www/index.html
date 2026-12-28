@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080a" />
+  <title>Hollow Ride</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+    <div id="vignette-layer"></div>
+    <div id="panic-overlay"></div>
+
+    <!-- Biome Whisper -->
+    <div id="biome-banner">
+      <div class="b-kicker" id="biome-kicker">Entering</div>
+      <div class="b-title" id="biome-title">Whisper Woods</div>
+    </div>
+
+    <!-- Event Toast -->
+    <div id="event-toast"></div>
+
+    <!-- Active Play HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="label">Score</span>
+            <span class="val" id="hud-score">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="label">Dist</span>
+            <span class="val" id="hud-dist">0m</span>
+          </div>
+          <div class="hud-stat coin">
+            <span class="coin-dot"></span>
+            <span class="val" id="hud-coins">0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button class="icon-btn" id="btn-mute" aria-label="Toggle sound" title="Sound (M)">
+            <svg id="icon-sound-on" viewBox="0 0 24 24">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-pause" aria-label="Pause" title="Pause (P)">
+            <svg viewBox="0 0 24 24">
+              <line x1="9" y1="5" x2="9" y2="19"></line>
+              <line x1="15" y1="5" x2="15" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="active-powers"></div>
+
+      <div class="hud-bottom">
+        <div class="controls-left">
+          <button class="touch-btn" id="btn-brake" aria-label="Slow down">
+            <svg viewBox="0 0 24 24">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Slow</span>
+          </button>
+          <button class="touch-btn" id="btn-pedal" aria-label="Pedal faster">
+            <svg viewBox="0 0 24 24">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span>Fast</span>
+          </button>
+        </div>
+
+        <div class="controls-right">
+          <div class="power-slots">
+            <button class="p-slot" id="slot-shield" data-power="shield" title="Spirit Shield (1)">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path>
+              </svg>
+              <span class="p-count" id="cnt-shield">0</span>
+              <span class="p-cost" id="cost-shield">15</span>
+            </button>
+            <button class="p-slot" id="slot-dash" data-power="dash" title="Gale Dash (2)">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"></path>
+              </svg>
+              <span class="p-count" id="cnt-dash">0</span>
+              <span class="p-cost" id="cost-dash">15</span>
+            </button>
+            <button class="p-slot" id="slot-flare" data-power="flare" title="Soul Flare (3)">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+              </svg>
+              <span class="p-count" id="cnt-flare">0</span>
+              <span class="p-cost" id="cost-flare">12</span>
+            </button>
+          </div>
+          <button class="touch-btn jump-btn" id="btn-jump" aria-label="Jump">
+            <svg viewBox="0 0 24 24">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <span>Jump</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="overlay-screen">
+      <div class="title-wrap">
+        <div class="title-kicker">An Infinite Silent Journey</div>
+        <h1 class="game-title">Hollow Ride</h1>
+        <p class="game-sub">Two lanterns against the mist, the peaks, and what follows.</p>
+        <div class="title-actions">
+          <button class="btn btn-primary" id="btn-play">Ride</button>
+          <button class="btn" id="btn-board">Scoreboard</button>
+          <button class="btn" id="btn-upgrades">Relics</button>
+        </div>
+      </div>
+      <div class="title-meta">
+        <span>Best <strong id="title-best">0</strong></span>
+        <span>Coins <strong class="coin-val" id="title-coins">0</strong></span>
+        <span>Runs <strong id="title-runs">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="overlay-screen hidden">
+      <div class="modal-card pause-card">
+        <div class="modal-header" style="justify-content:center;">
+          <h2>Paused</h2>
+        </div>
+        <div class="toggle-row">
+          <span>Ambient &amp; Panic Audio</span>
+          <button class="btn btn-sm" id="btn-pause-mute">On</button>
+        </div>
+        <div class="pause-btns">
+          <button class="btn btn-primary" id="btn-resume">Continue</button>
+          <button class="btn" id="btn-restart">Ride Again</button>
+          <button class="btn" id="btn-quit">Title</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="overlay-screen hidden">
+      <div class="modal-card">
+        <div class="gameover-summary">
+          <div class="gameover-reason" id="go-reason">Swallowed by the shadow</div>
+          <div class="gameover-score" id="go-score">0</div>
+          <div class="new-best-badge hidden" id="go-best-badge">New Best Run</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="s-label">Distance</div>
+            <div class="s-val" id="go-dist">0m</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Coins</div>
+            <div class="s-val gold" id="go-coins">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Escaped</div>
+            <div class="s-val" id="go-escaped">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Reached</div>
+            <div class="s-val" id="go-biome" style="font-size:12px;">Woods</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="btn-retry">Ride Again</button>
+          <button class="btn" id="btn-go-board">Scoreboard</button>
+          <button class="btn" id="btn-share">Share</button>
+          <button class="btn" id="btn-go-title">Title</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoreboard Screen -->
+    <div id="board-screen" class="overlay-screen hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Scoreboard</h2>
+          <button class="btn btn-sm" id="btn-board-close">Close</button>
+        </div>
+        <div class="name-row">
+          <label for="rider-name">Rider</label>
+          <input id="rider-name" class="name-input" type="text" maxlength="16" placeholder="Traveler" />
+        </div>
+        <div class="stat-grid" style="margin-top:6px;">
+          <div class="stat-box">
+            <div class="s-label">Best Score</div>
+            <div class="s-val" id="st-best">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Furthest</div>
+            <div class="s-val" id="st-dist">0m</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Coin Bank</div>
+            <div class="s-val gold" id="st-bank">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Shadows Beat</div>
+            <div class="s-val" id="st-escapes">0</div>
+          </div>
+        </div>
+        <div id="board-container"></div>
+      </div>
+    </div>
+
+    <!-- Upgrades / Relics Screen -->
+    <div id="upgrades-screen" class="overlay-screen hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Relics</h2>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:13px;color:var(--coin-glow);"><span class="coin-dot"></span><span id="upg-bank">0</span></span>
+            <button class="btn btn-sm" id="btn-upg-close">Close</button>
+          </div>
+        </div>
+        <div class="upgrade-list" id="upgrade-list"></div>
+      </div>
+    </div>
+
+    <div id="rotate-hint">Best played in landscape</div>
+  </div>
+
+  <script src="biomes.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
