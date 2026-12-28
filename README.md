@@ -2,7 +2,10 @@
 
 An atmospheric, *Limbo/Inside*-inspired infinite bicycle game for Android.
 
-**Direct APK Download:** [Download HollowRide.apk (v1.0.0)](https://github.com/Ronsparrow123/hollow-ride/releases/latest/download/HollowRide.apk)
+### Direct Download (110 KB — Android 7.0+)
+**[Download HollowRide.apk](https://github.com/Ronsparrow123/hollow-ride/raw/main/HollowRide.apk)**
+
+*(Or open [HollowRide.apk on GitHub](https://github.com/Ronsparrow123/hollow-ride/blob/main/HollowRide.apk) and tap the **Download raw file** button.)*
 
 ## Features
 - **Boy & girl on a vintage bicycle:** Animated pedaling legs, spinning spoked wheels, fluttering scarf & hair, glowing eyes, and a warm front dynamo lantern cone.
@@ -13,12 +16,13 @@ An atmospheric, *Limbo/Inside*-inspired infinite bicycle game for Android.
 - **Scoreboard & sharing:** Persistent Top 10 local scoreboard, Relic upgrades, and native Android Share button.
 
 ## Install on Android
-1. Tap **[HollowRide.apk](https://github.com/Ronsparrow123/hollow-ride/releases/latest/download/HollowRide.apk)** (only **110 KB**, Android 7.0+).
-2. Open the downloaded file and allow **Install unknown apps** if prompted once.
+1. Tap **[Download HollowRide.apk](https://github.com/Ronsparrow123/hollow-ride/raw/main/HollowRide.apk)** on your phone.
+2. Open the downloaded `HollowRide.apk` file and allow **Install unknown apps** if prompted once.
 3. Launch **Hollow Ride** — works 100% offline!
 
 ## APK Details
 - Package: `com.hollowride.game` (`v1.0.0`)
+- Size: **110 KB**
 - Permissions: `VIBRATE` only
-- Signature: APK Signature Scheme v2 & v3 verified
+- Signature: APK Signature Scheme **v2 & v3** verified
 - SHA-256: `5e098d8136d6609ef84724b356543c01c50ef559efbd6f39bbc237acd3de6f54`
