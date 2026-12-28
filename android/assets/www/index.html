@@ -40,47 +40,29 @@
           </div>
         </div>
 
-        <div class="hud-right">
-          <button class="icon-btn" id="btn-mute" aria-label="Toggle sound" title="Sound (M)">
-            <svg id="icon-sound-on" viewBox="0 0 24 24">
-              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24">
-              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-          </button>
-          <button class="icon-btn" id="btn-pause" aria-label="Pause" title="Pause (P)">
-            <svg viewBox="0 0 24 24">
-              <line x1="9" y1="5" x2="9" y2="19"></line>
-              <line x1="15" y1="5" x2="15" y2="19"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
+        <div class="hud-right-col">
+          <div class="hud-right">
+            <button class="icon-btn" id="btn-mute" aria-label="Toggle sound" title="Sound (M)">
+              <svg id="icon-sound-on" viewBox="0 0 24 24">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-pause" aria-label="Pause" title="Pause (P)">
+              <svg viewBox="0 0 24 24">
+                <line x1="9" y1="5" x2="9" y2="19"></line>
+                <line x1="15" y1="5" x2="15" y2="19"></line>
+              </svg>
+            </button>
+          </div>
 
-      <div id="active-powers"></div>
-
-      <div class="hud-bottom">
-        <div class="controls-left">
-          <button class="touch-btn" id="btn-brake" aria-label="Slow down">
-            <svg viewBox="0 0 24 24">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-            <span>Slow</span>
-          </button>
-          <button class="touch-btn" id="btn-pedal" aria-label="Pedal faster">
-            <svg viewBox="0 0 24 24">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-            <span>Fast</span>
-          </button>
-        </div>
-
-        <div class="controls-right">
+          <!-- Compact Power Slots tucked neatly out of thumb-pedal zone -->
           <div class="power-slots">
             <button class="p-slot" id="slot-shield" data-power="shield" title="Spirit Shield (1)">
               <svg viewBox="0 0 24 24">
@@ -108,11 +90,37 @@
               <span class="p-cost" id="cost-flare">12</span>
             </button>
           </div>
-          <button class="touch-btn jump-btn" id="btn-jump" aria-label="Jump">
+        </div>
+      </div>
+
+      <div id="active-powers"></div>
+
+      <!-- Subtle first-ride hint -->
+      <div id="control-hint">Hold Gas to Ride • Brake / Lean Back • Hop Over Shadows</div>
+
+      <!-- Simple, roomy MTB Extreme 2-pedal + Hop layout -->
+      <div class="hud-bottom">
+        <div class="controls-left">
+          <button class="pedal-btn brake-pedal" id="btn-brake" aria-label="Brake and Lean Back">
+            <span class="pedal-grip"></span>
+            <span class="pedal-grip"></span>
+            <span class="pedal-grip"></span>
+            <span class="pedal-label">Brake</span>
+          </button>
+        </div>
+
+        <div class="controls-right">
+          <button class="hop-btn" id="btn-jump" aria-label="Bunny Hop">
             <svg viewBox="0 0 24 24">
               <polyline points="18 15 12 9 6 15"></polyline>
             </svg>
-            <span>Jump</span>
+            <span>Hop</span>
+          </button>
+          <button class="pedal-btn gas-pedal" id="btn-gas" aria-label="Gas and Lean Forward">
+            <span class="pedal-grip"></span>
+            <span class="pedal-grip"></span>
+            <span class="pedal-grip"></span>
+            <span class="pedal-label">Gas</span>
           </button>
         </div>
       </div>
@@ -121,9 +129,9 @@
     <!-- Title Screen -->
     <div id="title-screen" class="overlay-screen">
       <div class="title-wrap">
-        <div class="title-kicker">An Infinite Silent Journey</div>
+        <div class="title-kicker">Off-Road Mountain Bike Journey</div>
         <h1 class="game-title">Hollow Ride</h1>
-        <p class="game-sub">Two lanterns against the mist, the peaks, and what follows.</p>
+        <p class="game-sub">Two lanterns, dual suspension, and endless dark trails.</p>
         <div class="title-actions">
           <button class="btn btn-primary" id="btn-play">Ride</button>
           <button class="btn" id="btn-board">Scoreboard</button>
